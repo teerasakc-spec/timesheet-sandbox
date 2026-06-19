@@ -1,0 +1,16 @@
+package com.dummyclient.timesheet.dto;
+
+/**
+ * Standard API response wrapper used by all controller endpoints.
+ * Ensures consistent response structure across the entire API.
+ */
+public record ApiResponse<T>(boolean success, T data, String message) {
+
+    public static <T> ApiResponse<T> success(T data) {
+        return new ApiResponse<>(true, data, null);
+    }
+
+    public static <T> ApiResponse<T> error(String message) {
+        return new ApiResponse<>(false, null, message);
+    }
+}

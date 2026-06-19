@@ -1,0 +1,23 @@
+{
+  // VS Code will prompt "Do you want to install the recommended extensions?"
+  // when any attendee opens this folder for the first time.
+  "recommendations": [
+    // ── MANDATORY — AI Tooling ────────────────────────────────────────
+    "GitHub.copilot",
+    "GitHub.copilot-chat",
+
+    // ── MANDATORY — Java / Spring Boot ────────────────────────────────
+    "vscjava.vscode-java-pack",
+    "vscjava.vscode-spring-boot-dashboard",
+
+    // ── RECOMMENDED — Spring Boot ──────────────────────────────────────
+    "vmware.vscode-spring-boot",
+
+    // ── RECOMMENDED — Java / Lombok ────────────────────────────────────
+    "GabrielBB.vscode-lombok",
+
+    // ── RECOMMENDED — Git & API Testing ───────────────────────────────
+    "eamodio.gitlens",
+    "humao.rest-client"
+  ]
+}

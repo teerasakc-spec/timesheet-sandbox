@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="timesheetApp">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timesheet Management System — AI Bootcamp Sandbox</title>
+    <link rel="icon" href="data:,">
+
+    <!-- AngularJS 1.7.9 via CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js"></script>
+
+    <style>
+        /* ── Basic reset & layout ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f2f5;
+            color: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.10);
+            padding: 40px;
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .card__header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .card__title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .card__subtitle {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        /* ── Form fields ── */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        input[type="date"],
+        input[type="number"],
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            color: #1a1a2e;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+
+        /* ── Submit button ── */
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: #4f46e5;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-submit:hover {
+            background: #4338ca;
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        /*
+         * ⚠️  INTENTIONAL FLAW (Workshop Task — Issue #20):
+         * The submit button has NO ng-disabled, no validation classes,
+         * and no visual feedback for invalid state.
+         * Attendees must use AI to fix this in Part 4 of the morning session.
+         */
+
+        /* ── Status message ── */
+        .status-msg {
+            margin-top: 16px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            text-align: center;
+        }
+
+        .status-msg--error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .status-msg--success {
+            background: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
+        /* ── Footer note ── */
+        .workshop-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #9ca3af;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" ng-controller="TimesheetFormCtrl">
+
+        <div class="card__header">
+            <h1 class="card__title">📋 Timesheet Entry</h1>
+            <p class="card__subtitle">AI for Devs Bootcamp — Sandbox</p>
+        </div>
+
+        <form name="timesheetForm">
+
+            <!-- Work Date -->
+            <div class="form-group">
+                <label for="workDate">Work Date</label>
+                <input
+                    id="workDate"
+                    type="date"
+                    ng-model="entry.workDate"
+                    required
+                />
+            </div>
+
+            <!-- Hours Worked -->
+            <div class="form-group">
+                <label for="hoursWorked">Hours Worked</label>
+                <input
+                    id="hoursWorked"
+                    type="number"
+                    ng-model="entry.hoursWorked"
+                    placeholder="e.g. 7.5"
+                    step="0.5"
+                />
+                <!--
+                    ⚠️ INTENTIONAL FLAW (Issue #20):
+                    Missing: min="0.5" max="8" required
+                    The field accepts negative numbers, zero, and values > 8.
+                    Attendees must add these constraints using AI.
+                -->
+            </div>
+
+            <!-- Project Code -->
+            <div class="form-group">
+                <label for="projectCode">Project Code</label>
+                <input
+                    id="projectCode"
+                    type="text"
+                    ng-model="entry.projectCode"
+                    placeholder="e.g. PROJ-001"
+                />
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    ng-model="entry.description"
+                    placeholder="Briefly describe the work done..."
+                    rows="3"
+                    style="width: 100%; padding: 10px 14px; border: 1.5px solid #d1d5db; border-radius: 8px; font-size: 1rem; color: #1a1a2e; transition: border-color 0.2s; outline: none; font-family: inherit; resize: vertical;"
+                ></textarea>
+            </div>
+
+            <!--
+                ⚠️ INTENTIONAL FLAW (Issue #20):
+                This button has NO ng-disabled expression.
+                It will fire submitTimesheet() even when all fields are empty.
+                Attendees must use AI to add: ng-disabled, ng-class, and a tooltip.
+            -->
+            <button
+                id="btn-submit-timesheet"
+                type="button"
+                class="btn-submit"
+                ng-click="submitTimesheet()"
+            >
+                Submit Timesheet
+            </button>
+
+        </form>
+
+        <!-- Error / Success feedback -->
+        <div class="status-msg status-msg--error" ng-show="errorMessage">
+            {{ errorMessage }}
+        </div>
+
+        <div class="status-msg status-msg--success" ng-show="successMessage">
+            {{ successMessage }}
+        </div>
+
+        <p class="workshop-note">
+            🛠 Open the browser console to see submitTimesheet() output
+        </p>
+
+    </div>
+
+    <!-- App script (must come after AngularJS) -->
+    <script src="app.js"></script>
+
+</body>
+</html>
